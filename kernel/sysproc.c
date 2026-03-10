@@ -105,3 +105,18 @@ sys_trace()
   myproc()->tracemask = mask;
   return 0;
 }
+
+uint64
+sys_sysinfo()
+{
+  struct file *f;
+  uint64 st; // user pointer to struct stat
+
+  if(argfd(0, 0, &f) < 0 || argaddr(1, &st) < 0)
+    return -1;
+  filestat(f, st);
+
+  
+}
+
+
