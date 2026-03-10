@@ -659,3 +659,17 @@ procdump(void)
     printf("\n");
   }
 }
+
+//遍历当前已存在进程，统计不空闲的进程
+int
+procUsed(void)
+{
+  struct proc *p;
+  int count = 0;
+  for(p = proc;p < &proc[NPROC];p++) {
+    if(p->state != UNUSED) {
+      count++;
+    }
+  } 
+  return count;
+}

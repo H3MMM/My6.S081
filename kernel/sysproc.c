@@ -6,6 +6,7 @@
 #include "memlayout.h"
 #include "spinlock.h"
 #include "proc.h"
+#include "sysinfo.h"
 
 uint64
 sys_exit(void)
@@ -109,14 +110,17 @@ sys_trace()
 uint64
 sys_sysinfo()
 {
-  struct file *f;
-  uint64 st; // user pointer to struct stat
-
-  if(argfd(0, 0, &f) < 0 || argaddr(1, &st) < 0)
+  struct proc*p = myproc();
+  uint64 addr;
+  struct sysinfo info;
+  info.freemem = freemem();
+  info.nproc = procUsed();
+  if(argaddr(0, &addr) < 0)
     return -1;
-  filestat(f, st);
-
-  
+  if(copyout(p->pagetable, addr, (char*)&info, sizeof(info)) < 0) {
+    return -1;
+  }
+  return 0;
 }
 
 

@@ -80,3 +80,15 @@ kalloc(void)
     memset((char*)r, 5, PGSIZE); // fill with junk
   return (void*)r;
 }
+
+int
+freemem()
+{
+  struct run *r;//找到空闲页表的头
+  int count = 0;
+  //r有next即有空白页表=》count++
+  for(r = kmem.freelist;r;r = r->next) {
+    count++;
+  }
+  return count*PGSIZE;
+}
